@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{%block homepage_title%} {{page_title}} - {{block.super}}{% endblock homepage_title%}
+    {%  block content  %}
+    <!-- <h1>{{page_title}}</h1> -->
+    <p>hello again</p>
+    {%  include 'snippets/welcome-user-msg.html'  %}
+
+    <p> Page visits : {{page_visit_count}} </p>
+    <p> total Page visits : {{total_visit_count}} </p>
+
+    {%  endblock content  %}
