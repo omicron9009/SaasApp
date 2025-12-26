@@ -5,7 +5,11 @@ from visits.models import PageVisit
 
 this_dir = pathlib.Path(__file__).resolve().parent
 
-def home_page_view(request,*args,**kwargs):
+def home_view(request,*args,**kwargs):
+    return about_view(request,*args,**kwargs)
+
+
+def about_view(request,*args,**kwargs):
     query_set = PageVisit.objects.all()
     page_query_set = PageVisit.objects.filter(path=request.path)
     my_title = "My Page"
@@ -20,6 +24,7 @@ def home_page_view(request,*args,**kwargs):
     html_templater="home.html"
     PageVisit.objects.create(path=request.path)
     return render(request,html_templater,my_context)
+
 
 def my_old_home_page_view(request,*args,**kwargs):
     my_title = "My Page"
